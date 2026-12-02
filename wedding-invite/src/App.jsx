@@ -105,7 +105,7 @@ function ReceptionQr() {
       rel="noreferrer"
       aria-label="Open reception venue in Google Maps"
     >
-      <img src="/reception-qr.jpeg" alt="QR code for the reception venue location" />
+      <img src="/reception-qr.png" alt="QR code for the reception venue location" />
       <span>Scan for location</span>
     </a>
   );
