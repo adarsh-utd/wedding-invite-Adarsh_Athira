@@ -1,0 +1,59 @@
+// Edit everything about the wedding here.
+export const wedding = {
+  bride: "Athira Vinod",
+  brideParents: "D/o Vinod Kumar & Sree Kala",
+  groom: "Adarsh K",
+  groomParents: "S/o Sivaprasad & Mahija K",
+  blessing: "With the Blessings of Our Families",
+  // Used in the envelope, calendar entry and footer (bride first).
+  partner1: "Athira Vinod",
+  partner2: "Adarsh K",
+  // Date and time in India time (+05:30). Change the time if needed.
+  dateTime: "2027-01-27T10:00:00+05:30",
+  dateText: "27 January 2027",
+  dateShort: "27.01.27",
+  timeText: "11:20 AM onwards",
+  // Google Calendar reminder (local India time, format YYYYMMDDTHHMMSS)
+  calStart: "20270127T112000",
+  calEnd: "20270127T140000",
+  welcome: "Welcome to Our Wedding",
+  headline: "We're Getting Married!",
+  welcomeLines: [
+    "A beautiful chapter of our story is about to begin,",
+    "and it would mean so much to have you",
+    "celebrate this special moment with us.",
+  ],
+  inviteLine: "Invite You to Celebrate Their Union",
+  quote: "“Two hearts, one divine blessing, one beautiful forever.”",
+  tagline: "A journey of love & togetherness",
+  compliments: ["With best compliments", "from family and friends"],
+  venueName: "Chottanikara Temple",
+  venueAddress: "Chottanikara, Kerala",
+  // Labels on the illustrated map: the route starts at the temple and ends at the venue.
+  mapStart: "Ernakulam",
+  mapVenue: "Kannur",
+  // Anything Google Maps can search: venue name + city works best.
+  mapOrigin: "Ernakulam, Kerala",
+  mapQuery: "Kannur, Kerala",
+  invite:
+    "With love and joy, we invite every one of you, family, friends and neighbours, to bless us on our wedding day.",
+  events: [
+    { title: "Wedding ceremony", date: "27 January 2027", time: "11:20 AM – 11:40 AM", note: "Muhurtham at Chottanikara Temple" },
+    { title: "Lunch", date: "27 January 2027", time: "11:45 AM onwards", note: "Pavizhamalli Event Garden" },
+    { title: "Wedding reception", date: "30 January 2027", time: "6:00 PM onwards", note: "Kannur" },
+  ],
+  reception: {
+    venue: "Kannur",
+    mapQuery: "Kannur, Kerala",
+    date: "30 January 2027",
+    time: "6:00 PM onwards",
+  },
+  // Put your photos in /public/photos and list the file names here.
+  photos: ["1.jpg", "3.jpg", "4.jpg", "5.jpg"],
+  // Photos used on the memory game cards (8 pairs; any missing ones are filled with hearts).
+  gamePhotos: [
+    "1.jpg", "3.jpg", "4.jpg", "5.jpg",
+    "IMG-20241226-WA0019.jpg", "IMG-20260927-WA0578.jpg", "IMG_20260621_152330365.jpg",
+    "IMG_20260214_144720470.jpg",
+  ],
+};
