@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
 import { wedding as w } from "./config.js";
 import Door from "./Door.jsx";
 import FloralCorner from "./Flowers.jsx";
@@ -98,17 +97,6 @@ const REVEAL_SELECTOR = ".form, .map, .moments, .reception-card";
 const receptionMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.reception.mapQuery)}`;
 
 function ReceptionQr() {
-  const [src, setSrc] = useState("");
-  useEffect(() => {
-    QRCode.toDataURL(receptionMapUrl, {
-      margin: 1,
-      width: 240,
-      color: { dark: "#b3123f", light: "#fff5f7" },
-    })
-      .then(setSrc)
-      .catch(() => setSrc(""));
-  }, []);
-  if (!src) return null;
   return (
     <a
       className="rc-qr"
@@ -117,7 +105,7 @@ function ReceptionQr() {
       rel="noreferrer"
       aria-label="Open reception venue in Google Maps"
     >
-      <img src={src} alt="QR code for the reception venue location" />
+      <img src="/reception-qr.jpeg" alt="QR code for the reception venue location" />
       <span>Scan for location</span>
     </a>
   );
@@ -633,7 +621,7 @@ export default function App() {
           <VenueMap
             start={w.mapStart}
             name={w.mapVenue}
-            label="Reception venue"
+            label="Lunch venue"
           />
         </div>
         <p className="small cap-note">

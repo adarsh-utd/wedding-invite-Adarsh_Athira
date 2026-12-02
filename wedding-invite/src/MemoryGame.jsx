@@ -108,6 +108,30 @@ export default function MemoryGame() {
 
   return (
     <div className="memory">
+      <p className="mg-msg" aria-live="polite">
+        {status === "idle" && "Press Start, then flip two cards at a time to match all 8 pairs."}
+        {status === "won" && `Matched all pairs in ${fmt(seconds)} with ${moves} moves!`}
+      </p>
+
+      <div className="mg-actions">
+        <button
+          type="button"
+          className="btn mg-btn"
+          onClick={() => reset(status !== "idle", "playing")}
+        >
+          {status === "idle" ? "Start" : "Restart"}
+        </button>
+        <button
+          type="button"
+          className="btn mg-btn"
+          onClick={() => reset(false, "idle")}
+          disabled={status !== "playing"}
+        >
+          Stop
+        </button>
+        <button type="button" className="btn mg-btn" onClick={() => reset(true, "idle")}>Shuffle</button>
+      </div>
+
       <div className="mg-grid" role="group" aria-label="Memory game, 4 by 4 cards">
         {cards.map((c, i) => {
           const open = flipped.includes(i) || matched.includes(c.id);
@@ -129,28 +153,12 @@ export default function MemoryGame() {
         })}
       </div>
 
-      <p className="mg-msg" aria-live="polite">
-        {status === "idle" && "Press Start, then flip two cards at a time to match all 8 pairs."}
-        {status === "won" && `Matched all pairs in ${fmt(seconds)} with ${moves} moves!`}
-      </p>
-
       <dl className="mg-stats">
         <div><dt>Moves</dt><dd>{moves}</dd></div>
         <div><dt>Time</dt><dd>{fmt(seconds)}</dd></div>
         <div><dt>Pairs</dt><dd>{matched.length}/{FACES.length}</dd></div>
         <div><dt>Best</dt><dd>{best ? fmt(best.time) : "--"}</dd></div>
       </dl>
-
-      <div className="mg-actions">
-        <button type="button" className="btn mg-btn" onClick={() => reset(true, "idle")}>Shuffle</button>
-        <button
-          type="button"
-          className="btn mg-btn"
-          onClick={() => reset(status !== "idle", "playing")}
-        >
-          {status === "idle" ? "Start" : "Restart"}
-        </button>
-      </div>
     </div>
   );
 }

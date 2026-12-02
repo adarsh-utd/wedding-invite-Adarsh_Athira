@@ -30,20 +30,20 @@ export const wedding = {
   venueName: "Chottanikara Temple",
   venueAddress: "Chottanikara, Kerala",
   // Labels on the illustrated map: the route starts at the temple and ends at the venue.
-  mapStart: "Ernakulam",
-  mapVenue: "Kannur",
-  // Anything Google Maps can search: venue name + city works best.
-  mapOrigin: "Ernakulam, Kerala",
-  mapQuery: "Kannur, Kerala",
+  mapStart: "Chottanikara Temple",
+  mapVenue: "Pavizhamalli Event Garden",
+  // Coordinates from the shared Google Maps links (temple -> Pavizhamalli Event Garden).
+  mapOrigin: "9.9331649,76.3912293",
+  mapQuery: "9.923658,76.3882844",
   invite:
     "With love and joy, we invite every one of you, family, friends and neighbours, to bless us on our wedding day.",
   events: [
     { title: "Wedding ceremony", date: "27 January 2027", time: "11:20 AM – 11:40 AM", note: "Muhurtham at Chottanikara Temple" },
     { title: "Lunch", date: "27 January 2027", time: "11:45 AM onwards", note: "Pavizhamalli Event Garden" },
-    { title: "Wedding reception", date: "30 January 2027", time: "6:00 PM onwards", note: "Kannur" },
+    { title: "Wedding reception", date: "30 January 2027", time: "6:00 PM onwards", note: "Edakkad, Kannur" },
   ],
   reception: {
-    venue: "Kannur",
+    venue: "Edakkad, Kannur",
     mapQuery: "Kannur, Kerala",
     date: "30 January 2027",
     time: "6:00 PM onwards",
