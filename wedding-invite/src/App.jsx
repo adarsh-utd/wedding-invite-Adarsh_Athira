@@ -94,7 +94,7 @@ function Wave({
 
 const REVEAL_SELECTOR = ".form, .map, .moments, .reception-card";
 
-const receptionMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.reception.mapQuery)}`;
+const receptionMapUrl = w.reception.mapUrl;
 
 function ReceptionQr() {
   return (
@@ -105,8 +105,11 @@ function ReceptionQr() {
       rel="noreferrer"
       aria-label="Open reception venue in Google Maps"
     >
-      <img src="/reception-qr.png" alt="QR code for the reception venue location" />
-      <span>Scan for location</span>
+      <img
+        src="/reception-qr.png"
+        alt="QR code for the reception venue location"
+      />
+      <span>Scan or click for location</span>
     </a>
   );
 }
@@ -221,7 +224,9 @@ function Moments() {
     const atStart = el.scrollLeft <= 2;
     const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
     setEdge((prev) =>
-      prev.atStart === atStart && prev.atEnd === atEnd ? prev : { atStart, atEnd }
+      prev.atStart === atStart && prev.atEnd === atEnd
+        ? prev
+        : { atStart, atEnd },
     );
   };
   // Start on the second photo so the user can go both back and forward.
@@ -622,6 +627,8 @@ export default function App() {
             start={w.mapStart}
             name={w.mapVenue}
             label="Lunch venue"
+            startHref={w.mapStartUrl}
+            endHref={w.mapVenueUrl}
           />
         </div>
         <p className="small cap-note">
@@ -695,7 +702,10 @@ export default function App() {
         </h2>
         <FloralCorner className="fl fl-divider" divider />
         <p className="lead">
-          <Wave text="Flip two cards at a time and match all eight pairs. How quickly can you do it?" step={0.015} />
+          <Wave
+            text="Flip two cards at a time and match all eight pairs. How quickly can you do it?"
+            step={0.015}
+          />
         </p>
         <MemoryGame />
       </section>

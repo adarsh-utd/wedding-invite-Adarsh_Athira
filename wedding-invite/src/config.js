@@ -32,6 +32,9 @@ export const wedding = {
   // Labels on the illustrated map: the route starts at the temple and ends at the venue.
   mapStart: "Chottanikara Temple",
   mapVenue: "Pavizhamalli Event Garden",
+  // Shared Google Maps links opened when the temple / venue pins on the map are clicked.
+  mapStartUrl: "https://maps.app.goo.gl/feY8RMwszNLHNaLVA",
+  mapVenueUrl: "https://maps.app.goo.gl/Y25pTqnoUDywKsSD6",
   // Coordinates from the shared Google Maps links (temple -> Pavizhamalli Event Garden).
   mapOrigin: "9.9331649,76.3912293",
   mapQuery: "9.923658,76.3882844",
@@ -45,6 +48,7 @@ export const wedding = {
   reception: {
     venue: "Edakkad, Kannur",
     mapQuery: "Kannur, Kerala",
+    mapUrl: "https://goo.gl/maps/CMnDPuRhf4R4feLQA?g_st=aw",
     date: "30 January 2027",
     time: "6:00 PM onwards",
   },

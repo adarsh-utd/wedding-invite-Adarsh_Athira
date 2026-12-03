@@ -39,9 +39,18 @@ function Pill({ x, y, text, size = 15 }) {
   );
 }
 
-export default function VenueMap({ start, name, label = "Wedding venue" }) {
+function Link({ href, label, children }) {
+  if (!href) return <g>{children}</g>;
   return (
-    <svg className="venue-map" viewBox="0 0 480 320" role="img" aria-label={`Illustrated map from ${start} to the ${label.toLowerCase()}, ${name}`}>
+    <a href={href} target="_blank" rel="noreferrer" aria-label={label} style={{ cursor: "pointer" }}>
+      {children}
+    </a>
+  );
+}
+
+export default function VenueMap({ start, name, label = "Wedding venue", startHref, endHref }) {
+  return (
+    <svg className="venue-map" viewBox="0 0 480 320" role="group" aria-label={`Illustrated map from ${start} to the ${label.toLowerCase()}, ${name}`}>
       <rect width="480" height="320" fill="#f2c6d3" />
       {blocks.map((b, i) => (
         <g key={i}>
@@ -57,19 +66,23 @@ export default function VenueMap({ start, name, label = "Wedding venue" }) {
       <path d={ROUTE} fill="none" stroke="#b3123f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
 
       {/* start */}
-      <circle cx={START[0]} cy={START[1]} r="11" fill="#fff" stroke="#b3123f" strokeWidth="5" />
-      <Pill x={28} y={20} text={start} />
+      <Link href={startHref} label={`Open ${start} in Google Maps`}>
+        <circle cx={START[0]} cy={START[1]} r="11" fill="#fff" stroke="#b3123f" strokeWidth="5" />
+        <Pill x={28} y={20} text={start} />
+      </Link>
 
       {/* end */}
-      <ellipse className="pulse" cx={END[0]} cy={END[1]} rx="14" ry="5" fill="#4d061b" opacity=".2" />
-      <path
-        d={`M${END[0]} ${END[1]} C${END[0] - 12} ${END[1] - 16} ${END[0] - 20} ${END[1] - 24} ${END[0] - 20} ${END[1] - 34} A20 20 0 1 1 ${END[0] + 20} ${END[1] - 34} C${END[0] + 20} ${END[1] - 24} ${END[0] + 12} ${END[1] - 16} ${END[0]} ${END[1]} Z`}
-        fill="#b3123f"
-        stroke="#fff"
-        strokeWidth="3"
-      />
-      <circle cx={END[0]} cy={END[1] - 34} r="7" fill="#fff" />
-      <Pill x={464 - Math.round(name.length * 15 * 0.56 + 28)} y={274} text={name} />
+      <Link href={endHref} label={`Open ${name} in Google Maps`}>
+        <ellipse className="pulse" cx={END[0]} cy={END[1]} rx="14" ry="5" fill="#4d061b" opacity=".2" />
+        <path
+          d={`M${END[0]} ${END[1]} C${END[0] - 12} ${END[1] - 16} ${END[0] - 20} ${END[1] - 24} ${END[0] - 20} ${END[1] - 34} A20 20 0 1 1 ${END[0] + 20} ${END[1] - 34} C${END[0] + 20} ${END[1] - 24} ${END[0] + 12} ${END[1] - 16} ${END[0]} ${END[1]} Z`}
+          fill="#b3123f"
+          stroke="#fff"
+          strokeWidth="3"
+        />
+        <circle cx={END[0]} cy={END[1] - 34} r="7" fill="#fff" />
+        <Pill x={464 - Math.round(name.length * 15 * 0.56 + 28)} y={274} text={name} />
+      </Link>
     </svg>
   );
 }
