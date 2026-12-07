@@ -41,9 +41,24 @@ export const wedding = {
   invite:
     "With love and joy, we invite every one of you, family, friends and neighbours, to bless us on our wedding day.",
   events: [
-    { title: "Wedding ceremony", date: "27 January 2027", time: "11:20 AM – 11:40 AM", note: "Muhurtham at Chottanikara Temple" },
-    { title: "Lunch", date: "27 January 2027", time: "11:45 AM onwards", note: "Pavizhamalli Event Garden" },
-    { title: "Wedding reception", date: "30 January 2027", time: "6:00 PM onwards", note: "Edakkad, Kannur" },
+    {
+      title: "Wedding ceremony",
+      date: "27 January 2027",
+      time: "11:20 AM – 11:40 AM",
+      note: "Muhurtham at Chottanikara Temple",
+    },
+    {
+      title: "Lunch",
+      date: "27 January 2027",
+      time: "11:45 AM onwards",
+      note: "Pavizhamalli Event Garden",
+    },
+    {
+      title: "Wedding reception",
+      date: "30 January 2027",
+      time: "6:00 PM onwards",
+      note: "Edakkad, Kannur",
+    },
   ],
   reception: {
     venue: "Edakkad, Kannur",
@@ -53,11 +68,24 @@ export const wedding = {
     time: "6:00 PM onwards",
   },
   // Put your photos in /public/photos and list the file names here.
-  photos: ["1.jpg", "3.jpg", "4.jpg", "5.jpg"],
+  photos: [
+    "4.jpg",
+    "1.jpg",
+    "3.jpg",
+    "IMG-20260927-WA0584.jpg",
+    "5.jpg",
+    "IMG-20260927-WA0578.jpg",
+    "IMG-20260927-WA0566.jpg",
+  ],
   // Photos used on the memory game cards (8 pairs; any missing ones are filled with hearts).
   gamePhotos: [
-    "1.jpg", "3.jpg", "4.jpg", "5.jpg",
-    "IMG-20241226-WA0019.jpg", "IMG-20260927-WA0578.jpg", "IMG_20260621_152330365.jpg",
+    "1.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "IMG-20241226-WA0019.jpg",
+    "IMG-20260927-WA0578.jpg",
+    "IMG_20260621_152330365.jpg",
     "IMG_20260214_144720470.jpg",
   ],
 };
