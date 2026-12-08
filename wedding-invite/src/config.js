@@ -71,11 +71,9 @@ export const wedding = {
   photos: [
     "4.jpg",
     "1.jpg",
-    "3.jpg",
     "IMG-20260927-WA0584.jpg",
-    "5.jpg",
+    "3.jpg",
     "IMG-20260927-WA0578.jpg",
-    "IMG-20260927-WA0566.jpg",
   ],
   // Photos used on the memory game cards (8 pairs; any missing ones are filled with hearts).
   gamePhotos: [
