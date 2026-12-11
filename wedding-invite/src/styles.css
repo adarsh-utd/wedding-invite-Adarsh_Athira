@@ -355,6 +355,38 @@ html, body { overflow-x: hidden; }
 :root[data-theme="moon"] .save .unit { box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 .save .unit-label { color: var(--accent); }
 .save .today { margin: 26px 0 0; color: var(--accent); }
+/* Painting countdown card */
+.count-card {
+  position: relative; width: min(100%, 460px); aspect-ratio: 4 / 5; margin: 20px auto 4px;
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 8%;
+}
+/* painting tinted with the page's rose colour, edges fade softly into the page background */
+.count-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0; /* arched top */
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--gold) 14%, transparent)),
+    var(--painting) center / cover no-repeat;
+  /* light fade on the sides and bottom, crisp arched top */
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+/* countdown text sits on a soft page-coloured wash so it blends with the painting */
+.cc-top {
+  position: relative; display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; gap: clamp(10px, 3.5vw, 18px);
+  width: 62%; box-sizing: border-box;
+  padding: 10px clamp(10px, 3vw, 18px); color: var(--accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  box-shadow: 0 0 22px 10px color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.cc-hms { display: flex; flex-wrap: nowrap; justify-content: center; gap: clamp(14px, 5vw, 28px); }
+.count-card .unit { min-width: 0; width: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--accent); }
+.count-card .unit-num { font-size: clamp(1.3rem, 5.5vw, 1.8rem); font-weight: 700; }
+.count-card .unit-label { color: var(--accent); font-size: clamp(0.5rem, 2.2vw, 0.68rem); letter-spacing: 0.06em; margin-top: 2px; text-transform: uppercase; }
 /* ---------- Envelope message and card date ---------- */
 .env-msg {
   max-width: min(88vw, 420px); margin: 20px 0 0; text-align: center; color: var(--on-hero);
@@ -369,19 +401,32 @@ html, body { overflow-x: hidden; }
 .card-couple { font-family: var(--sans); font-weight: 400; font-size: clamp(0.5rem, 2vw, 0.66rem); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 10px; }
 
 /* ---------- Timeline ---------- */
-/* Left-rail timeline: a continuous line with a dot per event, text sits beside it. */
-.events.timeline { position: relative; border-top: 0; padding: 0; margin: 12px auto 40px; max-width: 460px; text-align: left; }
-.timeline::before { content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent)); border-radius: 2px; }
-.timeline li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 0 34px 48px; border-bottom: 0; text-align: left; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {
-  content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box;
-  background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent);
-}
+/* Centre-line timeline: text on one side, illustration on the other, a heart on the line. */
+.events.timeline { position: relative; border-top: 0; padding: 0; margin: 28px auto 40px; max-width: 520px; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 25%, transparent), var(--accent), color-mix(in srgb, var(--accent) 25%, transparent)); border-radius: 2px; }
+.events.timeline .tl-item { position: relative; display: grid; grid-template-columns: 1fr 34px 1fr; align-items: center; gap: 0; padding: 0 0 46px; border-bottom: 0; }
+.events.timeline .tl-item:last-child { padding-bottom: 0; }
+.tl-text { display: flex; flex-direction: column; gap: 3px; padding-right: 12px; text-align: right; align-items: flex-end; }
+.tl-art { padding-left: 12px; display: flex; justify-content: center; }
+.tl-art svg { width: min(100%, 128px); height: auto; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--accent) 22%, transparent)); }
+.tl-heart { display: flex; justify-content: center; background: var(--bg); padding: 6px 0; z-index: 1; }
+.tl-heart svg { width: 22px; height: 20px; fill: var(--accent); animation: tl-beat 2.2s ease-in-out infinite; }
+@keyframes tl-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.tl-item.flip .tl-text { order: 3; padding: 0 0 0 12px; text-align: left; align-items: flex-start; }
+.tl-item.flip .tl-heart { order: 2; }
+.tl-item.flip .tl-art { order: 1; padding: 0 12px 0 0; }
 .timeline .ev-date { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .timeline .ev-time { grid-row: auto; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
- .timeline .ev-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.3; }
+.timeline .ev-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.3; }
 .timeline .ev-note { font-family: var(--serif); font-style: italic; font-size: 1rem; opacity: 0.8; }
+.tl-photo { width: min(100%, 110px); height: auto; display: block; mix-blend-mode: multiply; }
+.tl-photo.tl-temple { width: min(100%, 88px); }
+.tl-photo.tl-reception { width: min(100%, 130px); }
+@media (max-width: 420px) {
+  .events.timeline .tl-item { grid-template-columns: 1fr 28px 1fr; }
+  .tl-art svg { width: min(100%, 104px); }
+}
+@media (prefers-reduced-motion: reduce) { .tl-heart svg { animation: none; } }
 
 
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease var(--rd, 0s), transform 0.9s ease var(--rd, 0s); }

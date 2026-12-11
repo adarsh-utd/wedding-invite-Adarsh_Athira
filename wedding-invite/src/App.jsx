@@ -6,6 +6,7 @@ import Petals from "./Petals.jsx";
 import ScratchHeart from "./ScratchHeart.jsx";
 import MemoryGame from "./MemoryGame.jsx";
 import VenueMap from "./VenueMap.jsx";
+import Illustration from "./Illustrations.jsx";
 import { RsvpForm } from "./Forms.jsx";
 
 function useCountdown(target) {
@@ -92,7 +93,7 @@ function Wave({
   );
 }
 
-const REVEAL_SELECTOR = ".form, .map, .moments, .reception-card";
+const REVEAL_SELECTOR = ".form, .map, .moments, .reception-card, .tl-item";
 
 const receptionMapUrl = w.reception.mapUrl;
 
@@ -584,14 +585,19 @@ export default function App() {
           <p className="today">Today is the day. Thank you for being here.</p>
         ) : (
           <div
-            className="countdown show"
+            className="count-card"
             role="timer"
             aria-label="Time until the wedding"
+            style={{ "--painting": "url(/photos/painting.jpg)" }}
           >
-            <Unit value={t.days} label="Days" />
-            <Unit value={t.hours} label="Hours" />
-            <Unit value={t.minutes} label="Minutes" />
-            <Unit value={t.seconds} label="Seconds" />
+            <div className="cc-top">
+              <div className="cc-hms">
+                <Unit value={t.days} label="Days" />
+                <Unit value={t.hours} label="Hours" />
+                <Unit value={t.minutes} label="Minutes" />
+                <Unit value={t.seconds} label="Seconds" />
+              </div>
+            </div>
           </div>
         )}
       </section>
@@ -605,20 +611,30 @@ export default function App() {
           <Wave text={w.invite} step={0.015} />
         </p>
         <ol className="events timeline">
-          {w.events.map((e) => (
-            <li key={e.title}>
-              <span className="ev-date">
-                <Wave text={e.date} />
+          {w.events.map((e, i) => (
+            <li key={e.title} className={`tl-item ${i % 2 ? "flip" : ""}`}>
+              <div className="tl-text">
+                <span className="ev-date">
+                  <Wave text={e.date} />
+                </span>
+                <span className="ev-time">
+                  <Wave text={e.time} />
+                </span>
+                <span className="ev-title">
+                  <Wave text={e.title} />
+                </span>
+                <span className="ev-note">
+                  <Wave text={e.note} step={0.02} />
+                </span>
+              </div>
+              <span className="tl-heart" aria-hidden="true">
+                <svg viewBox="0 0 24 22">
+                  <path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.500-4 8-11 14z" />
+                </svg>
               </span>
-              <span className="ev-time">
-                <Wave text={e.time} />
-              </span>
-              <span className="ev-title">
-                <Wave text={e.title} />
-              </span>
-              <span className="ev-note">
-                <Wave text={e.note} step={0.02} />
-              </span>
+              <div className="tl-art">
+                <Illustration name={e.icon} />
+              </div>
             </li>
           ))}
         </ol>
